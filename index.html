@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183b35"><title>أكاديمية الستائر</title>
+<style>
+:root{--bg:#f4f5f1;--ink:#1c2925;--muted:#697771;--green:#183b35;--mint:#dce9e2;--gold:#c49a58;--card:#fff;--line:#e5e9e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,#173b34,#315b4d);color:#fff;padding:23px 18px 20px;border-radius:0 0 25px 25px}
+header .eyebrow{font-size:12px;color:#d6e5dc}h1{font-size:25px;margin:5px 0}header p{font-size:13px;margin:0;color:#e2ebe6}
+.wrap{max-width:760px;margin:auto;padding:15px 14px 90px}.search{display:flex;gap:8px;margin-top:16px}.search input{flex:1;border:0;border-radius:12px;padding:12px;font-size:14px}
+.hero{background:#fff;border-radius:18px;padding:15px;margin-top:15px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px #183b3510}.hero img{width:94px;height:94px;object-fit:cover;border-radius:14px}.hero strong{font-size:15px}.hero p{font-size:12px;color:var(--muted);margin:4px 0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-title h2{font-size:17px;margin:0}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;text-align:right;cursor:pointer;color:inherit}.tile img{width:100%;height:108px;object-fit:cover;border-radius:10px;background:#edf1ed}.tile b{display:block;font-size:13px;margin-top:6px}.tile small{color:var(--muted);font-size:11px}
+button{font-family:inherit;border:0;cursor:pointer}.primary{background:var(--green);color:white;padding:11px 15px;border-radius:11px;font-weight:bold}.ghost{background:var(--mint);color:var(--green);padding:9px 12px;border-radius:10px}
+.detail{background:#fff;border-radius:18px;padding:16px;margin-top:14px}.back{background:transparent;color:var(--green);font-weight:bold;padding:5px 0;margin-bottom:8px}.detail h2{margin:4px 0 8px;font-size:21px}.detail h3{font-size:15px;margin:18px 0 5px;color:var(--green)}.detail p,.detail li{font-size:13px}.detail ul,.detail ol{padding-right:22px}.diagram{width:100%;max-height:220px;object-fit:contain;background:#f5f7f4;border-radius:13px;margin:8px 0}
+.pill{display:inline-block;background:#edf3ef;color:#315b4d;border-radius:30px;padding:4px 9px;font-size:11px;margin:2px}
+.formula{background:#f2f5f1;border-right:4px solid var(--gold);padding:11px;border-radius:9px;font-size:13px;margin:10px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.bottom button{background:none;color:#64736c;font-size:11px;padding:5px}.bottom button span{display:block;font-size:19px}
+.listrow{display:flex;gap:10px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.listrow img{width:65px;height:58px;object-fit:cover;border-radius:9px}.listrow b{font-size:13px}.listrow small{display:block;color:var(--muted);font-size:11px}
+input,select{font-family:inherit}.calcbox{background:#fff;padding:15px;border-radius:16px}.calcbox label{display:block;font-size:12px;margin:10px 0 4px}.calcbox input,.calcbox select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+.result{background:#eaf2ec;padding:12px;border-radius:11px;margin-top:12px;color:#183b35;font-weight:bold;font-size:14px}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
+footer{text-align:center;color:#87928c;font-size:10px;margin:24px 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile img{height:130px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">دليلك العملي من أول المقاس لحد التركيب</div><h1>أكاديمية الستائر</h1><p>اتعلم الموديلات والقص والخياطة والتركيب خطوة بخطوة</p>
+<div class="search"><input id="search" placeholder="ابحث عن موديل أو درس..." oninput="renderSearch()"><button class="primary" onclick="renderSearch()">بحث</button></div></header>
+<main class="wrap" id="app"></main>
+<nav class="bottom">
+<button onclick="home()"><span>⌂</span>الرئيسية</button>
+<button onclick="showModels()"><span>▦</span>الموديلات</button>
+<button onclick="calculator()"><span>▤</span>الحاسبة</button>
+<button onclick="showGlossary()"><span>ع</span>المصطلحات</button>
+</nav>
+<script>
+const lessons = [
+{id:"wave",cat:"موديلات",title:"ستارة ويفي (Wave)",desc:"ثنيات منتظمة بمظهر عصري باستخدام شريط وعربات ويفي.",img:"wave.svg",level:"متوسط",time:"25 دقيقة",
+intro:"الويفي ستارة بثنيات متساوية تتحرك على سكة مخصصة. نجاحها يعتمد على توافق شريط الويفي مع المسافة بين العربات ونسبة الامتلاء.",
+materials:["قماش مناسب (شيفون أو بلاك أوت حسب التصميم)","شريط ويفي متوافق مع السكة","عربات وسكة ويفي","خيط وإبرة وماكينة خياطة","متر قياس ومقص ودبابيس"],
+steps:["قِس عرض السكة الفعلي وليس عرض الشباك فقط.","حدد نسبة الامتلاء حسب نوع الشريط وتعليمات مورده؛ النسب الشائعة تختلف حسب النظام.","احسب عرض القماش المسطح وفق نسبة الامتلاء، ثم أضف بدل الجوانب والثنية السفلية.","سوِّ الجوانب والثنية السفلية قبل تركيب الشريط.","ثبت شريط الويفي بخياطة مستقيمة مع الحفاظ على استقامة الصفوف.","ركب الخطافات/العربات حسب نظام السكة، ثم وزع الثنيات بالتساوي.","اختبر الفتح والغلق واضبط طول الستارة قبل التسليم."],
+"cut":"عرض القماش المسطح = عرض السكة × نسبة الامتلاء + بدلات الخياطة. لا تستخدم نسبة ثابتة لكل الشرائط؛ راجع مواصفات الشريط والسكة.",
+"mistakes":["اختيار شريط غير متوافق مع السكة.","عدم توزيع الثنيات بالتساوي.","نسيان بدل الثنية والجانبين.","قص القماش قبل التأكد من القياس النهائي."],
+"diagram":"wave.svg"},
+{id:"pinch",cat:"موديلات",title:"ستارة كلاسيك كسرات (Pinch Pleat)",desc:"كسرات مخيطة وثابتة تعطي شكلًا رسميًا.",img:"pinch.svg",level:"متوسط",time:"30 دقيقة",
+intro:"تتكون الكسرات من تجميعات مخيطة أعلى الستارة. يمكن تنفيذها بكسرات مزدوجة أو ثلاثية حسب التصميم وعرض القماش.",
+materials:["قماش الستارة","شريط أو تدعيم علوي مناسب","خطافات","متر ومسطرة طباشير","ماكينة خياطة"],
+steps:["حدد عرض السكة والارتفاع النهائي ومكان التعليق.","اختر عدد الكسرات والمسافة بينها بما يناسب عرض اللوح.","احسب عرض القماش المسطح ونسبة الامتلاء المطلوبة.","علّم مواقع الكسرات بالتساوي مع مراعاة أطراف اللوح.","كوّن كل كسرة وثبتها بالدبابيس ثم خيط قاعدة الكسرة بإحكام.","ركب الشريط أو التدعيم العلوي والخطافات.","علّق اللوح وراجع انتظام الكسرات والطول."],
+"cut":"توزيع القماش على الكسرات لازم يكون متساويًا. اعمل عينة كسرة أولًا لتحديد استهلاك القماش قبل القص النهائي.",
+"mistakes":["اختلاف أحجام الكسرات.","عدم ترك مساحة كافية عند الطرفين.","شد الخيط أو القماش أثناء الخياطة."],"diagram":"pinch.svg"},
+{id:"eyelet",cat:"موديلات",title:"ستارة عيون (Eyelet)",desc:"حلقات معدنية أو بلاستيكية تمر داخل ماسورة.",img:"eyelet.svg",level:"مبتدئ",time:"20 دقيقة",
+intro:"تحتاج الستارة ذات العيون إلى تدعيم علوي قوي وتوزيع دقيق لمراكز العيون حتى تظهر الطيات بشكل منتظم.",
+materials:["قماش","شريط تدعيم للعيون","عيون بالمقاس المناسب للماسورة","قالب تعليم ومقص دائري أو أداة تخريم مخصصة","ماكينة خياطة"],
+steps:["قِس قطر الماسورة واختر عيونًا تسمح بالحركة دون احتكاك.","احسب عدد العيون بحيث يكون العدد زوجيًا غالبًا للحصول على طرفين متناسقين.","حدد مراكز العيون بمسافات متساوية مع ترك مسافة مناسبة من الحواف.","خيط شريط التدعيم أعلى القماش.","اثقب القماش بأداة مناسبة وثبت نصفي كل عين حسب تعليمات المنتج.","ركب الستارة على الماسورة واختبر الحركة."],
+"cut":"يجب أن يكون قطر فتحة العين أكبر من قطر الماسورة بهامش يسمح بالحركة. اتبع مقاس قالب العين الفعلي ولا تقدّر فتحة التخريم بالعين.",
+"mistakes":["تخريم قبل تثبيت التدعيم.","اختلاف المسافات بين العيون.","استخدام عين أصغر من قطر الماسورة."],"diagram":"eyelet.svg"},
+{id:"pencil",cat:"موديلات",title:"ستارة قلم (Pencil Pleat)",desc:"تجميعات رفيعة متقاربة باستخدام شريط سحب.",img:"pencil.svg",level:"مبتدئ",time:"20 دقيقة",
+intro:"شريط القلم يحتوي على خيوط سحب تعمل على تكوين تجميعات رفيعة. يمكن تعديل كثافة التجميع حسب عرض القماش.",
+materials:["قماش","شريط قلم","خيوط سحب","خطافات","ماكينة خياطة"],
+steps:["جهز طول وعرض القماش مع بدلات الخياطة.","خيط شريط القلم أعلى الستارة بخطوط مستقيمة.","اربط خيوط السحب من أحد الطرفين.","اسحب الخيوط تدريجيًا حتى تصل للعرض المطلوب.","وزع التجميعات على كامل العرض بالتساوي.","ثبت الخيوط وركب الخطافات ثم علق الستارة."],
+"cut":"اتبع نسبة التجميع المكتوبة على شريط القلم؛ لا تقص الخيوط بعد الشد، واربطها بطريقة تسمح بفكها عند الغسيل.",
+"mistakes":["شد الخيوط من جهة واحدة بعنف.","عدم توزيع التجميعات.","قص خيوط السحب بدل ربطها."],"diagram":"pencil.svg"},
+{id:"roman",cat:"موديلات",title:"ستارة روماني (Roman Blind)",desc:"قماش يرتفع لأعلى في طيات أفقية.",img:"roman.svg",level:"متقدم",time:"40 دقيقة",
+intro:"الروماني نظام رفع يحتاج تخطيطًا دقيقًا لمواضع القضبان أو الجيوب وحبال الرفع. يجب استخدام مكونات آمنة ومعتمدة.",
+materials:["قماش وظهر/بطانة حسب التصميم","قضبان أو دعامات مخصصة","حلقات وخيوط رفع أو نظام جاهز","سكة علوية وآلية رفع معتمدة","متر وماكينة خياطة"],
+steps:["قِس فتحة التركيب وحدد هل التركيب داخلي أم خارجي.","حدد عدد الطيات ومواضع الدعامات وفق ارتفاع الستارة وتعليمات النظام.","قص القماش والبطانة مع بدلات الخياطة.","خيط الجوانب والجزء السفلي والجيوب أو نقاط تثبيت الدعامات.","ثبت حلقات الرفع أو مكونات النظام الجاهز في أماكن متوازنة.","ركب آلية الرفع واختبر الحركة دون تحميل زائد.","راجع تثبيت النظام وأمان الحبال؛ أبعد الحبال عن متناول الأطفال."],
+"cut":"المسافات بين الدعامات تتحدد حسب ارتفاع الستارة ووزن القماش وتعليمات نظام الرفع. استخدم نظامًا آمنًا معتمدًا وتجنب حلول الحبال المكشوفة.",
+"mistakes":["عدم تساوي الطيات.","تثبيت غير قوي للسكة.","إهمال أمان حبال الرفع."],"diagram":"roman.svg"},
+{id:"roller",cat:"موديلات",title:"ستارة رول (Roller Blind)",desc:"قماش يلتف على ماسورة داخل نظام رول.",img:"roller.svg",level:"متقدم",time:"35 دقيقة",
+intro:"الرول يعتمد على ماسورة وآلية تشغيل وقماش مناسب. دقة المقاس والتربيع مهمة لمنع ميل القماش أثناء اللف.",
+materials:["قماش رول مناسب","ماسورة وآلية تشغيل","حوامل وتثبيت","ثقل سفلي","أدوات قياس وقص"],
+steps:["حدد نوع التركيب الداخلي أو الخارجي.","قِس العرض والارتفاع في أكثر من نقطة وسجل أصغر/أكبر قراءة حسب نظام التركيب.","راجع خصم المقاس المطلوب من مورد النظام للتركيب الداخلي.","قص القماش مستقيمًا بزاوية قائمة.","ثبت القماش على الماسورة وفق نظام اللصق أو التثبيت المعتمد.","ركب الثقل السفلي والحوامل.","اختبر اللف عدة مرات وتأكد أن القماش لا يميل."],
+"cut":"خصومات العرض تختلف باختلاف نوع الحوامل والآلية؛ استخدم جدول مقاسات الشركة المصنعة ولا تطبق خصمًا عامًا.",
+"mistakes":["قص القماش دون تربيع.","عدم ضبط الحوامل على مستوى واحد.","تجاهل خصومات نظام الرول."],"diagram":"roller.svg"},
+{id:"measure",cat:"أساسيات",title:"أخذ مقاسات الشباك",desc:"الخطوة الأساسية قبل التسعير والقص.",img:"measure.svg",level:"مبتدئ",time:"15 دقيقة",
+intro:"المقاس الصحيح يبدأ بتحديد مكان السكة أو الماسورة ونوع التركيب. لا تعتمد على مقاس الزجاج وحده إذا كان المطلوب تغطية الحائط أو الإطار.",
+materials:["متر معدني","قلم وورقة أو تطبيق تسجيل المقاسات","ميزان ماء عند الحاجة","سلم ثابت وآمن"],
+steps:["حدد نوع الستارة ومكان تثبيت السكة قبل القياس.","قِس العرض أعلى ووسط وأسفل الفتحة عند التركيب الداخلي.","قِس الارتفاع يمين ووسط ويسار الفتحة.","سجل كل القراءات ولا تعتمد على الذاكرة.","حدد المسافة المطلوبة لتجاوز الشباك عند التركيب الخارجي.","راجع وجود تكييف أو مقابض أو عوائق أو بروزات.","أكد المقاسات مع العميل قبل بدء القص."],
+"cut":"سجل: عرض الفتحة، ارتفاعها، عرض السكة، ارتفاع التركيب، نوع التركيب، واتجاه الفتح. لا تبدأ القص قبل اعتماد المقاس النهائي.",
+"mistakes":["القياس من نقطة واحدة فقط.","نسيان العوائق.","الخلط بين مقاس الشباك ومقاس السكة."],"diagram":"measure.svg"},
+{id:"sewing",cat:"خياطة",title:"تشطيب الجوانب والثنية السفلية",desc:"تشطيب نظيف يمنع تنسيل القماش.",img:"sewing.svg",level:"مبتدئ",time:"20 دقيقة",
+intro:"التشطيب يختلف حسب نوع القماش وسمكه. جرّب إعدادات الماكينة على قصاصة من نفس القماش قبل خياطة القطعة.",
+materials:["ماكينة خياطة","خيط مناسب للقماش","مقص","مكواة وقطعة حماية","دبابيس أو مشابك"],
+steps:["اختبر طول الغرزة وشد الخيط على قصاصة.","اثنِ الحافة الجانبية بالمقدار المحدد في التصميم واكويها برفق إذا كان القماش يسمح.","ثبت الثنية بالدبابيس أو المشابك.","خيط بخط مستقيم مع المحافظة على مسافة ثابتة من الحافة.","كرر للجانب الآخر.","حدد طول الستارة النهائي ثم نفذ الثنية السفلية.","افحص الوجه والظهر وأزل الخيوط الزائدة."],
+"cut":"بدل الثنيات ليس رقمًا ثابتًا؛ يتحدد حسب سمك القماش وطريقة التشطيب والمظهر المطلوب.",
+"mistakes":["شد القماش أثناء الخياطة.","عدم تجربة شد الخيط.","استخدام حرارة مكواة عالية على قماش حساس."],"diagram":"sewing.svg"},
+{id:"track",cat:"تركيب",title:"تركيب السكة والماسورة",desc:"تثبيت مستقيم وآمن قبل تعليق الستارة.",img:"track.svg",level:"متوسط",time:"25 دقيقة",
+intro:"اختيار المسامير والحوامل يعتمد على نوع الحائط أو السقف ووزن الستارة. عند وجود سقف معلق أو تمديدات مخفية يجب التأكد من نقطة التثبيت المناسبة.",
+materials:["سكة أو ماسورة","حوامل متوافقة","ميزان ماء","متر وقلم","مثقاب ومثبتات مناسبة لنوع السطح","معدات حماية"],
+steps:["حدد خط التركيب باستخدام المتر والميزان.","حدد أماكن الحوامل وفق طول السكة وتعليمات الشركة المصنعة.","افحص عدم وجود أسلاك أو مواسير مخفية قبل الثقب.","اختر مثبتات تناسب الخرسانة أو الطوب أو الجبس ونوع الحمل.","ثبت الحوامل بإحكام وتأكد من استقامتها.","ركب السكة أو الماسورة واختبر ثباتها.","علق الستارة واختبر الفتح والغلق."],
+"cut":"لا تثبت حمولة ستارة ثقيلة في لوح جبس وحده دون نظام تثبيت مناسب أو الوصول إلى الهيكل الداعم.",
+"mistakes":["عدم استخدام الميزان.","تباعد الحوامل أكثر من المسموح.","اختيار مسامير غير مناسبة للسطح."],"diagram":"track.svg"}
+];
+const glossary=[
+["الامتلاء (Fullness)","زيادة عرض القماش المسطح عن عرض السكة لتكوين الثنيات."],
+["بدل الخياطة","جزء إضافي من القماش يترك للثنيات والتشطيب."],
+["شريط الستارة","شريط يخيط أعلى القماش لتركيب الخطافات أو تكوين التجميعات."],
+["السكة","مسار تتحرك عليه عربات أو منزلقات الستارة."],
+["البطانة","طبقة قماش خلفية لتحسين الحجب أو المظهر أو حماية القماش."],
+["البلاك أوت","قماش أو طبقة مصممة لتقليل مرور الضوء بدرجات تختلف حسب المنتج."],
+["الماسورة","قضيب تعلق عليه الستارة، مثل نظام العيون."],
+["الخصم","مقدار يطرح من المقاس حسب نظام التركيب أو مكونات المنتج."]
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(l){return `<button class="tile" onclick="openLesson('${l.id}')"><img src="${l.img}" alt=""><b>${l.title}</b><small>${l.desc}</small><div><span class="pill">${l.level}</span></div></button>`}
+function home(){document.getElementById('search').value='';document.getElementById('app').innerHTML=`<div class="hero"><img src="hero.svg"><div><strong>ابدأ رحلتك في مهنة الستائر</strong><p>دروس عملية في الموديلات والقياس والقص والخياطة والتركيب.</p><button class="primary" onclick="showModels()">ابدأ التعلم</button></div></div><div class="section-title"><h2>مسارات التعلم</h2><small>محتوى مرتب حسب المهارة</small></div><div class="grid">${[['الموديلات','wave.svg','showModels()'],['أساسيات القياس','measure.svg',"openLesson('measure')"],['القص والخياطة','sewing.svg',"openLesson('sewing')"],['التركيب','track.svg',"openLesson('track')"]].map(x=>`<button class="tile" onclick="${x[2]}"><img src="${x[1]}"><b>${x[0]}</b><small>افتح الدروس التعليمية</small></button>`).join('')}</div><div class="section-title"><h2>دروس مختارة</h2><small>${lessons.length} درس</small></div><div class="grid">${lessons.slice(0,4).map(card).join('')}</div><div class="note">المحتوى تعليمي عام. راجع مقاسات وتعليمات الشركات المصنعة، وجرّب على عينة قبل تنفيذ طلب العميل.</div>`}
+function showModels(){document.getElementById('app').innerHTML=`<div class="section-title"><h2>كل الدروس والموديلات</h2><small>${lessons.length} درس</small></div><div class="grid">${lessons.map(card).join('')}</div>`}
+function openLesson(id){let l=lessons.find(x=>x.id===id);if(!l)return;document.getElementById('app').innerHTML=`<section class="detail"><button class="back" onclick="showModels()">← رجوع للدروس</button><span class="pill">${l.cat}</span><span class="pill">${l.level}</span><h2>${l.title}</h2><p>${l.intro}</p><img class="diagram" src="${l.diagram}" alt="رسم توضيحي ${l.title}"><h3>الأدوات والخامات</h3><ul>${l.materials.map(x=>`<li>${x}</li>`).join('')}</ul><h3>خطوات التنفيذ</h3><ol>${l.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h3>ملاحظات القص والحساب</h3><div class="formula">${l.cut}</div><h3>أخطاء شائعة</h3><ul>${l.mistakes.map(x=>`<li>${x}</li>`).join('')}</ul><button class="primary" onclick="saveDone('${l.id}')">✓ علّم الدرس كمكتمل</button><p class="note" id="doneMsg"></p></section>`}
+function saveDone(id){let a=JSON.parse(localStorage.getItem('doneLessons')||'[]');if(!a.includes(id))a.push(id);localStorage.setItem('doneLessons',JSON.stringify(a));document.getElementById('doneMsg').textContent='تم حفظ تقدمك على هذا الجهاز.'}
+function calculator(){document.getElementById('app').innerHTML=`<section class="calcbox"><h2>حاسبة استهلاك القماش</h2><p class="note">حساب تقديري مبدئي. أدخل عرض السكة ونسبة الامتلاء والبدلات.</p><label>عرض السكة بالسنتيمتر</label><input id="w" type="number" min="1" placeholder="مثال: 300"><label>نسبة الامتلاء (مثال 2 تعني ضعف عرض السكة)</label><input id="f" type="number" min="1" max="4" step=".1" value="2"><label>بدلات الجوانب والثنيات بالسنتيمتر إجمالًا</label><input id="a" type="number" min="0" value="30"><label>ارتفاع الستارة النهائي بالسنتيمتر</label><input id="h" type="number" min="1" placeholder="مثال: 260"><label>بدل أعلى وأسفل بالسنتيمتر إجمالًا</label><input id="b" type="number" min="0" value="30"><label>عرض رول القماش بالسنتيمتر</label><input id="r" type="number" min="1" value="140"><button class="primary" style="margin-top:14px;width:100%" onclick="calc()">احسب الاستهلاك التقريبي</button><div id="out"></div><p class="note">تنبيه: النتيجة لا تراعي تطابق النقشة أو اتجاه الوبرة أو عدد الألواح أو مواصفات شريط الويفي. راجعها قبل القص.</p></section>`}
+function calc(){let w=+document.getElementById('w').value,f=+document.getElementById('f').value,a=+document.getElementById('a').value,h=+document.getElementById('h').value,b=+document.getElementById('b').value,r=+document.getElementById('r').value;if(!w||!f||!h||!r||w<1||f<1||r<1){document.getElementById('out').innerHTML='<div class="result">من فضلك أدخل أرقام صحيحة في الخانات المطلوبة.</div>';return}let flat=w*f+a,drop=h+b,panels=Math.ceil(flat/r),meters=panels*drop/100;document.getElementById('out').innerHTML=`<div class="result">العرض المسطح التقريبي: ${flat.toFixed(1)} سم<br>عدد عروض القماش: ${panels}<br>طول القص التقريبي: ${drop.toFixed(1)} سم<br>إجمالي القماش التقريبي: ${meters.toFixed(2)} متر طولي</div>`}
+function showGlossary(){document.getElementById('app').innerHTML=`<div class="section-title"><h2>قاموس مصطلحات الستائر</h2></div>${glossary.map(g=>`<div class="listrow"><div><b>${g[0]}</b><small>${g[1]}</small></div></div>`).join('')}`}
+function renderSearch(){let q=document.getElementById('search').value.trim().toLowerCase();if(!q){home();return}let found=lessons.filter(l=>(l.title+' '+l.desc+' '+l.cat+' '+l.intro).toLowerCase().includes(q));document.getElementById('app').innerHTML=`<div class="section-title"><h2>نتائج البحث</h2><small>${found.length} نتيجة</small></div><div class="grid">${found.map(card).join('')||'<p>مفيش نتائج. جرب كلمة تانية.</p>'}</div>`}
+home();
+</script></main>
+</body></html>

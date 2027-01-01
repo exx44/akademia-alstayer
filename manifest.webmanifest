@@ -1,0 +1,10 @@
+{
+  "name": "أكاديمية الستائر",
+  "short_name": "أكاديمية الستائر",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f5f1",
+  "theme_color": "#183b35",
+  "lang": "ar",
+  "dir": "rtl"
+}
