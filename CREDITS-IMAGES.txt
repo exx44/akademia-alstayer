@@ -1,0 +1,23 @@
+حقوق الصور / Image credits
+==========================
+
+الرسومات (Illustrations):
+كل رسومات موديلات الستائر في التطبيق (m-wave.svg, m-roman.svg, ... وجميع ملفات SVG)
+من إنتاج خاص لهذا التطبيق (أكاديمية الستائر) — رسومات متجهية أصلية، مفيش فيها أي صورة
+لموديل أو منتج من أي متجر. مسموح استخدامها داخل التطبيق ومحتواه فقط.
+
+All curtain-model illustrations in this app (m-*.svg and the other SVG files) were
+created specifically for Akademia Alstayer as original vector artwork. No product
+photos or copyrighted images from any store or image search are included.
+
+الصور الفوتوغرافية (Photographs):
+النسخة الحالية مفيهاش صور فوتوغرافية من أي مصدر خارجي.
+المكان جاهز: أي صورة تحطها في مجلد photos/ بنفس اسم الموديل (مثل photos/wave.jpg)
+هتظهر تلقائيًا بدل الرسم.
+
+This build contains no third-party photographs. Drop your own licensed photo at
+photos/<model-id>.jpg (for example photos/wave.jpg) and it replaces the
+illustration automatically.
+
+ملاحظة قانونية: لو هتضيف صور، استخدم صور من مصادر مرخصة للاستخدام التجاري
+(Unsplash / Pexels / Wikimedia Commons) أو صورك الخاصة، وسجّل مصدرها هنا.
